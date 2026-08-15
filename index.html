@@ -382,6 +382,23 @@
 
   @media (max-width: 720px) { .calc { grid-template-columns: 1fr; gap: 26px; } }
 
+  /* ---------- invoervelden jaarkost ---------- */
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 15px 18px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-family: var(--sans); font-size: 11px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+  .field input {
+    font-family: var(--mono); font-size: 15px; padding: 8px 10px; width: 100%;
+    border: 1px solid var(--rule); background: var(--ground); color: var(--ink);
+    border-radius: 3px; font-variant-numeric: tabular-nums;
+  }
+  .field input:focus-visible { outline: 2px solid var(--slate); outline-offset: 1px; }
+  .field .hint { font-family: var(--sans); font-size: 11.5px; line-height: 1.4; color: var(--ink-3); }
+  details.aannames { border-top: 1px solid var(--rule); padding-top: 16px; }
+  details.aannames summary { font-family: var(--sans); font-size: 13px; color: var(--slate); cursor: pointer; }
+  details.aannames > .fields { margin-top: 16px; }
+  .ratio { font-family: var(--sans); font-size: 13.5px; line-height: 1.5; padding: 12px 15px; border-radius: 3px; background: var(--surface-2); color: var(--ink-2); }
+  .ratio b { font-family: var(--mono); color: var(--ink); }
+
   /* ---------- scenariokaarten als keuzeknoppen ---------- */
   .fork .option { position: relative; cursor: pointer; }
   .fork .option input[type="radio"] {
@@ -733,6 +750,84 @@
   </section>
 </div>
 
+<div class="wide">
+  <section id="jaarkost">
+    <div class="wrap" style="max-width:780px">
+      <span class="eyebrow">Wat het per jaar doet</span>
+      <h2>Bespaart dit geld?</h2>
+      <p class="lede">Kort antwoord: een beetje, maar het betaalt zichzelf niet terug. Vul hieronder onze echte cijfers in en je ziet meteen hoeveel. Het getal dat alles beslist staat onderaan: de verhouding tussen wat we voor stroom en voor gas betalen.</p>
+    </div>
+
+    <div class="calc">
+      <form class="controls" id="ctrl2">
+        <fieldset>
+          <legend>Van onze facturen</legend>
+          <div class="fields">
+            <div class="field">
+              <label for="gasKwh">Gas per jaar</label>
+              <input type="number" id="gasKwh" value="15000" min="0" step="100">
+              <span class="hint">kWh. Staat op de jaarafrekening. Heb je m³? Vermenigvuldig met 11.</span>
+            </div>
+            <div class="field">
+              <label for="gasP">Gasprijs</label>
+              <input type="number" id="gasP" value="0.11" min="0" step="0.005">
+              <span class="hint">€/kWh, alles inbegrepen behalve de vaste kosten.</span>
+            </div>
+            <div class="field">
+              <label for="gasVast">Vaste kosten gas</label>
+              <input type="number" id="gasVast" value="250" min="0" step="10">
+              <span class="hint">€/jaar. Abonnement + vast deel netbeheer. Dit verdwijnt pas als de aansluiting écht weg is.</span>
+            </div>
+            <div class="field">
+              <label for="stroomP">Stroom, afname</label>
+              <input type="number" id="stroomP" value="0.35" min="0" step="0.005">
+              <span class="hint">€/kWh, all-in.</span>
+            </div>
+            <div class="field">
+              <label for="injectie">Injectievergoeding</label>
+              <input type="number" id="injectie" value="0.05" min="0" step="0.005">
+              <span class="hint">€/kWh. Wat we mislopen als we onze zon zelf opgebruiken.</span>
+            </div>
+            <div class="field">
+              <label for="swwDeel">Warm water</label>
+              <input type="number" id="swwDeel" value="20" min="0" max="100" step="1">
+              <span class="hint">% van het gas. Beter: zomerverbruik per maand × 12, gedeeld door het jaartotaal.</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <details class="aannames">
+          <summary>Aannames aanpassen — rendementen, zonaandeel, koelvraag</summary>
+          <div class="fields">
+            <div class="field"><label for="fase0Red">Fase 0 bespaart</label><input type="number" id="fase0Red" value="12" min="0" max="60" step="1"><span class="hint">% minder warmtevraag door isolatie en zonwering</span></div>
+            <div class="field"><label for="ketV">Ketel, verwarmen</label><input type="number" id="ketV" value="88" min="50" max="100" step="1"><span class="hint">% rendement</span></div>
+            <div class="field"><label for="ketS">Ketel, warm water</label><input type="number" id="ketS" value="78" min="50" max="100" step="1"><span class="hint">% rendement</span></div>
+            <div class="field"><label for="copWpb">COP warmtepompboiler</label><input type="number" id="copWpb" value="3.0" min="1" step="0.1"><span class="hint">jaargemiddelde</span></div>
+            <div class="field"><label for="scopL">SCOP lucht/water</label><input type="number" id="scopL" value="3.5" min="1" step="0.1"><span class="hint">buitenunit of kelderopstelling</span></div>
+            <div class="field"><label for="scopB">SCOP bodem</label><input type="number" id="scopB" value="4.3" min="1" step="0.1"><span class="hint">bij een boring</span></div>
+            <div class="field"><label for="koelVraag">Koelvraag</label><input type="number" id="koelVraag" value="1800" min="0" step="100"><span class="hint">kWh warmte per jaar af te voeren</span></div>
+            <div class="field"><label for="seerA">SEER actief koelen</label><input type="number" id="seerA" value="6" min="1" step="0.5"><span class="hint">passief koelen bij een boring rekent met 20</span></div>
+            <div class="field"><label for="zonSww">Zon: warm water</label><input type="number" id="zonSww" value="55" min="0" max="100" step="5"><span class="hint">% uit eigen productie</span></div>
+            <div class="field"><label for="zonVerw">Zon: verwarmen</label><input type="number" id="zonVerw" value="15" min="0" max="100" step="5"><span class="hint">% — laag, want winter</span></div>
+            <div class="field"><label for="zonKoel">Zon: koelen</label><input type="number" id="zonKoel" value="75" min="0" max="100" step="5"><span class="hint">% — hoog, want zomer en overdag</span></div>
+          </div>
+        </details>
+      </form>
+
+      <div class="readout" aria-live="polite">
+        <div>
+          <div class="rlabel">Verandering per jaar</div>
+          <div class="amount" id="runDelta">—</div>
+          <div class="delta" id="runSub"></div>
+        </div>
+        <div class="bars" id="runBars"></div>
+        <div class="ratio" id="runRatio"></div>
+        <div class="cons" id="runCons"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
 
 <div class="wrap">
   <section>
@@ -1012,9 +1107,92 @@
       document.getElementById('legend').innerHTML = keys.map(function (k, i) {
         return '<li><span class="key">' + (i + 1) + '</span><span>' + k.t + '</span></li>';
       }).join('');
+    
+      renderRun();
+    }
+
+    // ---------- jaarlijkse kosten ----------
+    function num(id) { return parseFloat(document.getElementById(id).value) || 0; }
+    function pct(id) { return num(id) / 100; }
+    function eur1(n) { return '\u20AC' + fmt.format(Math.round(n)); }
+
+    function renderRun() {
+      var s = state(), b = BRON[s.bron];
+      var gasKwh = num('gasKwh'), gasP = num('gasP'), gasVast = num('gasVast');
+      var eIn = num('stroomP'), inj = num('injectie');
+      // zelf opgebruikte zon kost ons de gemiste injectievergoeding, niet de afnameprijs
+      function prijs(zon) { return (1 - zon) * eIn + zon * inj; }
+
+      var swwGas = gasKwh * pct('swwDeel');
+      var verwGas = (gasKwh - swwGas) * (1 - pct('fase0Red'));
+      var swwW = swwGas * pct('ketS');
+      var verwW = verwGas * pct('ketV');
+
+      var boring = s.bron === 'boring';
+      var scop = boring ? num('scopB') : num('scopL');
+      var copSww = boring ? num('scopB') * 0.8 : num('copWpb');
+      var seer = boring ? 20 : num('seerA');
+
+      // dekt de bron alles, of blijft de ketel voor de koudste weken?
+      var volledig = !b.fase3 || s.fase3 !== 'later';
+      var hpDeel = volledig ? 1 : 0.75;
+
+      var nu = gasKwh * gasP + gasVast;
+      var kVerw = verwW * hpDeel / scop * prijs(pct('zonVerw'));
+      var kGasRest = verwGas * (1 - hpDeel) * gasP;
+      var kSww = swwW / copSww * prijs(pct('zonSww'));
+      var kKoel = num('koelVraag') / seer * prijs(pct('zonKoel'));
+      var kVast = volledig ? 0 : gasVast;
+      var na = kVerw + kGasRest + kSww + kKoel + kVast;
+      var d = nu - na;
+
+      document.getElementById('runDelta').textContent =
+        eur1(Math.abs(d)) + (d >= 0 ? ' minder per jaar' : ' m\u00E9\u00E9r per jaar');
+      document.getElementById('runSub').innerHTML =
+        'Van <b>' + eur1(nu) + '</b> naar <b>' + eur1(na) + '</b> per jaar.';
+
+      var rr = [
+        { n: 'Nu \u00b7 gas, alles inbegrepen', v: nu },
+        { n: 'Straks \u00b7 verwarmen', v: kVerw },
+        { n: 'Straks \u00b7 warm water', v: kSww },
+        { n: 'Straks \u00b7 koelen (dit is nieuw)', v: kKoel },
+        { n: volledig ? 'Straks \u00b7 gas (aansluiting weg)' : 'Straks \u00b7 gas dat overblijft + vaste kosten', v: kGasRest + kVast }
+      ];
+      var mx = rr.reduce(function (m, r) { return Math.max(m, r.v); }, 1);
+      document.getElementById('runBars').innerHTML = rr.map(function (r) {
+        var nil = r.v < 1;
+        return '<div class="bar-row' + (nil ? ' nil' : '') + '">' +
+          '<span class="bar-name">' + r.n + '</span>' +
+          '<span class="bar-val">' + (nil ? '\u2014' : eur1(r.v)) + '</span>' +
+          '<span class="bar-track"><span class="bar-fill" style="width:' + (r.v / mx * 100).toFixed(1) + '%"></span></span>' +
+          '</div>';
+      }).join('');
+
+      var ratio = gasP > 0 ? eIn / gasP : 0;
+      var rEl = document.getElementById('runRatio');
+      var rTxt = 'Prijsverhouding stroom/gas: <b>' + ratio.toFixed(1) + '\u00d7</b>. ' +
+        'Een warmtepomp wint pas als haar SCOP h\u00F3ger ligt dan dat getal \u2014 op n\u00E9tstroom. ' +
+        'Onze zonnepanelen drukken de effectieve stroomprijs, en dat is hier de doorslaggevende factor.';
+      if (scop < ratio) {
+        rTxt += ' <strong>Bij deze SCOP (' + scop.toFixed(1) + ') verlies je op netstroom \u2014 alles hangt dan aan de zon.</strong>';
+      }
+      rEl.innerHTML = rTxt;
+
+      var tb = sum(state());
+      var inv = ((tb[0] + tb[1]) / 2) - state().premie;
+      var tvt = d > 0 ? (inv / d) : null;
+      document.getElementById('runCons').innerHTML = [
+        ['Terugverdientijd', tvt ? Math.round(tvt) + ' jaar, op een investering van ongeveer ' + eur(inv) + '. Dat is langer dan de levensduur van de machine.' : 'Wordt bij deze cijfers niet terugverdiend.'],
+        ['Nieuw op de rekening', 'Koelen kost ' + eur1(kKoel) + ' per jaar. Dat hebben we vandaag niet, want we koelen niet.'],
+        ['Gasaansluiting', volledig ? 'Kan weg. Dat scheelt ' + eur1(gasVast) + ' vaste kosten per jaar \u2014 en dat is het laatste stuk dat de rekening echt drukt.' : 'Blijft, dus we blijven ' + eur1(gasVast) + ' vaste kosten betalen ook al verbruiken we bijna niets. Dit is waarom halverwege stoppen tegenvalt.'],
+        ['Niet meegerekend', 'Het capaciteitstarief. Een warmtepomp verhoogt onze maandpiek; onze batterij kan dat afvlakken. Te klein om te schatten, te groot om te vergeten.']
+      ].map(function (r) {
+        return '<div class="cons-row"><span class="cons-k">' + r[0] + '</span><span class="cons-v">' + r[1] + '</span></div>';
+      }).join('');
     }
 
     document.getElementById('ctrl').addEventListener('input', render);
+    document.getElementById('ctrl2').addEventListener('input', renderRun);
     document.getElementById('scenarios').addEventListener('change', render);
     render();
   })();
