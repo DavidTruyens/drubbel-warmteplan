@@ -504,10 +504,10 @@
         <input type="radio" name="bron" value="boring">
         <span class="badge muted">De stille</span>
         <h3>Een boring in de tuin</h3>
-        <p>Technisch de beste oplossing die er is, en ze valt alleen af op geld — niet op techniek. De tuin is groot genoeg; of er een boorstelling tot achteraan geraakt, moeten we nog nameten.</p>
+        <p>Technisch de beste oplossing die er is, en ze valt alleen af op geld — niet op techniek. En de toegang tot de tuin blijkt géén blokkade: past er geen boorstelling door de gang, dan wordt ze met een telescoopkraan over het dak getild. Dat kost ongeveer €2.900 extra, meer niet.</p>
         <dl>
           <div><dt>Voordeel</dt><dd>Volledig stil. Koelen gebeurt passief en is vrijwel gratis, en laadt de bodem meteen op voor de winter. De ketel gaat er in één keer uit.</dd></div>
-          <div><dt>Nadeel</dt><dd>De grootste investering ineens, niet gespreid. De tuin gaat eenmalig overhoop, en er is een vergunning nodig.</dd></div>
+          <div><dt>Nadeel</dt><dd>De grootste investering ineens, niet gespreid. De tuin gaat eenmalig overhoop. En de vergunning duurt lang: reken op zes tot negen maanden van aanvraag tot boren.</dd></div>
         </dl>
       </label>
     </div>
@@ -570,7 +570,7 @@
       </div>
     </div>
 
-    <p class="calc-note wrap" style="margin-top:20px;max-width:780px">Alle bedragen zijn ordegroottes voor de Belgische markt, geen offertes — bedoeld om verhoudingen te vergelijken, niet om op te begroten.</p>
+    <p class="calc-note wrap" style="margin-top:20px;max-width:780px">Alle bedragen zijn ordegroottes voor de Belgische markt, geen offertes — bedoeld om verhoudingen te vergelijken, niet om op te begroten. Ze zijn inclusief 6% btw, het verlaagde tarief dat voor renovatie geldt. De cijfers voor de boring komen uit een apart onderzoeksdocument met bronvermelding.</p>
   </section>
 </div>
 
@@ -947,7 +947,7 @@
     var BRON = {
       buiten: { kost: [6000, 10000], sww: true,  fase3: true },
       kelder: { kost: [12000, 20000], sww: false, fase3: false },
-      boring: { kost: [16000, 26000], sww: false, fase3: false }
+      boring: { kost: [18500, 27000], sww: false, fase3: false }
     };
     var KINDER = { geen: [0, 0], roosters: [300, 800], units: [2000, 3000] };
     var BAD    = { ir: [150, 400], water: [1000, 1800] };
@@ -993,7 +993,7 @@
       },
       boring: {
         geluid: 'Niets hoorbaars. Geen unit buiten, geen roosters, geen ventilator.',
-        werk: 'Een boorstelling moet tot in de tuin geraken, en de tuin gaat eenmalig overhoop.',
+        werk: 'Boorstelling via de gang, of met een kraan over het dak (~€2.900 extra). De tuin gaat eenmalig overhoop.',
         koelen: 'Passieve koeling — alleen een pompje draait. Vrijwel gratis, en het laadt de bodem op voor de winter.'
       }
     };
@@ -1185,6 +1185,8 @@
         ['Terugverdientijd', tvt ? Math.round(tvt) + ' jaar, op een investering van ongeveer ' + eur(inv) + '. Dat is langer dan de levensduur van de machine.' : 'Wordt bij deze cijfers niet terugverdiend.'],
         ['Nieuw op de rekening', 'Koelen kost ' + eur1(kKoel) + ' per jaar. Dat hebben we vandaag niet, want we koelen niet.'],
         ['Gasaansluiting', volledig ? 'Kan weg. Dat scheelt ' + eur1(gasVast) + ' vaste kosten per jaar \u2014 en dat is het laatste stuk dat de rekening echt drukt.' : 'Blijft, dus we blijven ' + eur1(gasVast) + ' vaste kosten betalen ook al verbruiken we bijna niets. Dit is waarom halverwege stoppen tegenvalt.'],
+        ['Premie', s.bron === 'boring' ? 'Mijn VerbouwPremie geeft \u20AC4.000 voor een geothermische warmtepomp, in 2026 behouden voor \u00E1lle inkomenscategorie\u00EBn. Vul dat hierboven in bij de premie \u2014 en laat het bevestigen, want die regels bewegen.' : 'Voor lucht/water liggen de premies lager dan de \u20AC4.000 voor geothermie. Zoek het actuele bedrag op en vul het hierboven in.'],
+        ['Doorlooptijd', s.bron === 'boring' ? 'Zes tot negen maanden van vergunningsaanvraag tot boren. Dit moet dus ruim op voorhand beslist worden.' : 'Geen vergunningstraject van betekenis.'],
         ['Niet meegerekend', 'Het capaciteitstarief. Een warmtepomp verhoogt onze maandpiek; onze batterij kan dat afvlakken. Te klein om te schatten, te groot om te vergeten.']
       ].map(function (r) {
         return '<div class="cons-row"><span class="cons-k">' + r[0] + '</span><span class="cons-v">' + r[1] + '</span></div>';
@@ -1250,7 +1252,7 @@
           <tr><th scope="col">Wanneer</th><th scope="col">Waar we aan moeten denken</th></tr>
         </thead>
         <tbody>
-          <tr><td>Bij tuinaanleg</td><td class="reason">Een doorgang naar achter vrijhouden die breed genoeg is voor een compacte boorstelling — ongeveer negentig centimeter. Bouwen we die dicht, dan is de stille bodemoplossing definitief weg.</td></tr>
+          <tr><td>Bij tuinaanleg</td><td class="reason">Een doorgang naar achter vrijhouden van ongeveer tachtig centimeter, voor een compacte boorstelling. Bouwen we die dicht, dan is de boring niet onmogelijk — ze wordt dan met een kraan over het dak getild — maar dat kost wel zo'n €2.900 extra. Een vrije doorgang is dus geld waard, geen voorwaarde.</td></tr>
           <tr><td>Als die achterste vloer ooit toch open moet</td><td class="reason">Meteen een groot luchtkanaal mee naar buiten leggen. Dat verandert een dure ingreep in een meerprijs.</td></tr>
           <tr><td>Als het terras openligt</td><td class="reason">Een wachtbuis voor stroom en sturing naar de plek waar de buitenunit zou komen.</td></tr>
           <tr><td>Bij het vervangen van de stijgleiding</td><td class="reason">Eén maat ruimer nemen dan strikt nodig, en inspectieluiken voorzien — zodat de isolatie bereikbaar blijft.</td></tr>
