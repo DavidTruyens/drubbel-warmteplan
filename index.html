@@ -309,6 +309,79 @@
   a { color: var(--slate); }
   a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--slate); outline-offset: 3px; }
 
+  /* ---------- scenarioverkenner ---------- */
+  .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; margin-top: 30px; align-items: start; }
+  .controls { display: flex; flex-direction: column; gap: 22px; }
+  .controls fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  .controls legend {
+    font-family: var(--sans); font-size: 11.5px; font-weight: 650;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); padding: 0;
+  }
+  .opts { display: flex; flex-wrap: wrap; gap: 7px; }
+  .opts label { position: relative; cursor: pointer; }
+  .opts input {
+    position: absolute; width: 1px; height: 1px; margin: -1px;
+    clip: rect(0 0 0 0); clip-path: inset(50%); border: 0; overflow: hidden;
+  }
+  .opts span {
+    display: inline-block; font-family: var(--sans); font-size: 14px; line-height: 1.3;
+    padding: 7px 13px; border: 1px solid var(--rule); border-radius: 3px;
+    background: var(--surface); color: var(--ink-2);
+  }
+  .opts input:checked + span {
+    background: var(--slate); border-color: var(--slate); color: var(--ground); font-weight: 600;
+  }
+  .opts input:focus-visible + span { outline: 2px solid var(--slate); outline-offset: 2px; }
+  .opts input:disabled + span { opacity: .38; cursor: not-allowed; }
+
+  .premie { display: flex; align-items: center; gap: 10px; font-family: var(--sans); font-size: 13.5px; color: var(--ink-2); flex-wrap: wrap; }
+  .premie input {
+    font-family: var(--mono); font-size: 14px; width: 106px; padding: 6px 9px;
+    border: 1px solid var(--rule); background: var(--ground); color: var(--ink); border-radius: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .premie input:focus-visible { outline: 2px solid var(--slate); outline-offset: 1px; }
+
+  .readout {
+    background: var(--surface); border: 1px solid var(--rule);
+    padding: 24px; display: flex; flex-direction: column; gap: 20px;
+    box-shadow: var(--shadow);
+  }
+  .readout .rlabel {
+    font-family: var(--sans); font-size: 11.5px; font-weight: 650;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3);
+  }
+  .readout .amount {
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: clamp(22px, 4.2vw, 29px); letter-spacing: -.02em; margin-top: 3px;
+  }
+  .readout .delta { font-family: var(--sans); font-size: 13.5px; color: var(--ink-2); margin-top: 6px; }
+  .readout .delta b { color: var(--brick); font-weight: 650; }
+  .readout .delta b.down { color: var(--olive); }
+
+  .bars { display: flex; flex-direction: column; gap: 11px; border-top: 1px solid var(--rule); padding-top: 18px; }
+  .bar-row { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; font-family: var(--sans); font-size: 13.5px; }
+  .bar-name { color: var(--ink-2); }
+  .bar-val { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .bar-row.nil .bar-name, .bar-row.nil .bar-val { color: var(--ink-3); }
+  .bar-track { grid-column: 1 / -1; height: 5px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--slate); }
+
+  .cons { display: flex; flex-direction: column; gap: 11px; border-top: 1px solid var(--rule); padding-top: 18px; }
+  .cons-row { display: grid; grid-template-columns: 104px 1fr; gap: 12px; font-family: var(--sans); font-size: 13.5px; }
+  .cons-k { font-size: 10.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding-top: 3px; }
+  .cons-v { color: var(--ink-2); }
+
+  .warn {
+    background: var(--brick-soft); color: var(--brick);
+    font-family: var(--sans); font-size: 13.5px; line-height: 1.5;
+    padding: 12px 15px; border-radius: 3px;
+  }
+  .warn:empty { display: none; }
+  .calc-note { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
+
+  @media (max-width: 720px) { .calc { grid-template-columns: 1fr; gap: 26px; } }
+
   /* ---------- diagram tokens (CSS, not presentation attrs — var() in
        presentation attributes is not reliable across browsers) ---------- */
   .dg .f-surface  { fill: var(--surface); }
@@ -474,9 +547,9 @@
             <line x1="358" y1="288" x2="394" y2="288"></line>
           </g>
 
-          <!-- 5 concealed cooling unit in the attic -->
-          <rect class="f-slate" x="262" y="150" width="58" height="16" rx="2"></rect>
-          <path class="f-none s-slate" d="M 262 158 L 236 158 L 236 178" stroke-width="2" stroke-dasharray="5 3" opacity=".7"></path>
+          <!-- 5 concealed cooling unit at the REAR of the attic, discharging along the roof slope -->
+          <rect class="f-slate" x="378" y="150" width="58" height="16" rx="2"></rect>
+          <path class="f-none s-slate" d="M 378 155 L 330 141 L 292 126" stroke-width="2" stroke-dasharray="6 4" opacity=".75" marker-end="url(#arrowCool)"></path>
           <!-- bed in the attic -->
           <g class="f-ink3" opacity=".6">
             <rect x="128" y="207" width="76" height="18" rx="3"></rect>
@@ -520,7 +593,7 @@
             <circle class="f-ink" cx="31" cy="403" r="10.5"></circle><text class="keynum" x="31" y="407" text-anchor="middle">2</text>
             <circle class="f-ink" cx="380" cy="420" r="10.5"></circle><text class="keynum" x="380" y="424" text-anchor="middle">3</text>
             <circle class="f-ink" cx="168" cy="198" r="10.5"></circle><text class="keynum" x="168" y="202" text-anchor="middle">4</text>
-            <circle class="f-ink" cx="291" cy="133" r="10.5"></circle><text class="keynum" x="291" y="137" text-anchor="middle">5</text>
+            <circle class="f-ink" cx="407" cy="186" r="10.5"></circle><text class="keynum" x="407" y="190" text-anchor="middle">5</text>
             <circle class="f-ink" cx="435" cy="346" r="10.5"></circle><text class="keynum" x="435" y="350" text-anchor="middle">6</text>
             <circle class="f-ink" cx="224" cy="313" r="10.5"></circle><text class="keynum" x="224" y="317" text-anchor="middle">7</text>
             <circle class="f-ink" cx="675" cy="326" r="10.5"></circle><text class="keynum" x="675" y="330" text-anchor="middle">8</text>
@@ -534,7 +607,7 @@
         <li><span class="key">2</span><span><strong>Het keldergat</strong> vooraan wordt de luchtaanzuig. Wat er aan geluid uitkomt, komt op de stoep terecht.</span></li>
         <li><span class="key">3</span><span><strong>De bestaande buis</strong> onder het terras wordt de uitblaas. Ligt er al, en is precies de juiste maat.</span></li>
         <li><span class="key">4</span><span><strong>De oude verwarmingsbuizen</strong> van kelder tot zolder, langs de badkamer. Dit is het cadeau — dat tracé is achteraf bijna niet te maken.</span></li>
-        <li><span class="key">5</span><span><strong>De koelunit op zolder</strong> — dus in onze slaapkamer. Weggewerkt bij de nok, met de ventilator zo ver mogelijk van het bed. Koude lucht zakt van daaruit vanzelf door de traphal naar beneden.</span></li>
+        <li><span class="key">5</span><span><strong>De koelunit achteraan op zolder</strong> — dus in onze slaapkamer, maar zo ver mogelijk van het bed. Hij blaast langs het dakvlak, niet de kamer in, zodat de lucht mengt voor ze zakt. Daarna zakt de koelte vanzelf door de traphal naar beneden.</span></li>
         <li><span class="key">6</span><span><strong>De bestaande vloerconvector</strong> krijgt een ventilator en een afvoertje, en kan dan ook koelen.</span></li>
         <li><span class="key">7</span><span><strong>Infraroodpaneel boven de zetel</strong>, voor filmavonden zonder het hele huis warm te stoken.</span></li>
         <li><span class="key">8</span><span><strong>De buitenunit</strong> achteraan in de tuin, uit de hoek en weg van slaapkamerramen.</span></li>
@@ -558,7 +631,7 @@
 
       <div class="insight cool">
         <h3>Maar die unit hangt wel in onze slaapkamer</h3>
-        <p>Dat maakt de geluidseis strenger dan waar dan ook in huis. Een zichtbare unit aan de muur is hier de verkeerde keuze — beter is een weggewerkt toestel bij de nok, ruim gedimensioneerd zodat de ventilator traag draait, met de luchtuitlaat weg van het bed. Dat kost wat meer en is het waard. En er moet een afvoertje voor condenswater naar beneden, wat meevalt omdat de leidingschacht toch al naar de kelder loopt.</p>
+        <p>Dat maakt de geluidseis strenger dan waar dan ook in huis. De unit komt achteraan op de zolder, zo ver mogelijk van het bed, en ruim gedimensioneerd zodat de ventilator vrijwel altijd traag draait. Belangrijker nog dan de afstand: hij moet <em>langs het dakvlak</em> blazen en niet de kamer in — dan mengt de lucht voor ze zakt, en voel je geen tocht. Achteraan betekent wel dat het condenswater aan de verkeerde kant zit om vanzelf weg te lopen, dus reken op een klein pompje. Dat staat dan gelukkig ook achteraan.</p>
       </div>
 
       <div class="insight cool">
@@ -652,12 +725,221 @@
       </article>
     </div>
 
-    <div class="total">
-      <span class="label">Fase 0 t/m 2b samen, indicatief</span>
-      <span class="amount">€16.000 – 32.000</span>
-      <span class="note">gespreid over meerdere jaren, en elke fase is op zichzelf zinvol</span>
-    </div>
   </section>
+
+  <section id="verkenner">
+    <span class="eyebrow">Scenario's</span>
+    <h2>Wat als we het anders doen?</h2>
+    <p class="lede">Speel hiermee. De grootste vraag is de bron — en vooral: wat gebeurt er als we tóch voor een boring gaan? Het antwoord is minder eenduidig dan het prijskaartje suggereert, want een boring laat ook kosten wégvallen.</p>
+
+    <div class="calc">
+      <form class="controls" id="ctrl">
+        <fieldset>
+          <legend>De bron — waar komt de warmte en koude vandaan</legend>
+          <div class="opts">
+            <label><input type="radio" name="bron" value="buiten" checked><span>Kleine buitenunit</span></label>
+            <label><input type="radio" name="bron" value="kelder"><span>In de kelder</span></label>
+            <label><input type="radio" name="bron" value="boring"><span>Boring in de tuin</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>De kinderkamers</legend>
+          <div class="opts">
+            <label><input type="radio" name="kinder" value="geen"><span>Niets doen</span></label>
+            <label><input type="radio" name="kinder" value="roosters" checked><span>Doorstroomroosters</span></label>
+            <label><input type="radio" name="kinder" value="units"><span>Eigen unit per kamer</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>De badkamer</legend>
+          <div class="opts">
+            <label><input type="radio" name="bad" value="ir" checked><span>Infraroodpaneel</span></label>
+            <label><input type="radio" name="bad" value="water"><span>Unit op de leiding</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Infraroodpaneel boven de zetel</legend>
+          <div class="opts">
+            <label><input type="radio" name="ir" value="ja" checked><span>Ja</span></label>
+            <label><input type="radio" name="ir" value="nee"><span>Nee</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset id="fs-fase3">
+          <legend>Fase 3 — de ketel eruit</legend>
+          <div class="opts">
+            <label><input type="radio" name="fase3" value="later" checked><span>Nog niet beslissen</span></label>
+            <label><input type="radio" name="fase3" value="elek"><span>Elektrische bijverwarming</span></label>
+            <label><input type="radio" name="fase3" value="r290"><span>Opschalen naar R290</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Premie die je vindt</legend>
+          <div class="premie">
+            <span>Trek er af:</span>
+            <label>€ <input type="number" id="premie" min="0" step="100" value="0" inputmode="numeric"></label>
+            <span>vul in wat je effectief vindt — ik verzin hier geen bedrag</span>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="readout" aria-live="polite">
+        <div>
+          <div class="rlabel">Totaal, indicatief</div>
+          <div class="amount" id="total">—</div>
+          <div class="delta" id="delta"></div>
+        </div>
+        <div class="bars" id="bars"></div>
+        <div class="warn" id="warn"></div>
+        <div class="cons" id="cons"></div>
+      </div>
+    </div>
+
+    <p class="calc-note" style="margin-top:20px">Alle bedragen zijn ordegroottes voor de Belgische markt, geen offertes — bedoeld om verhoudingen te vergelijken, niet om op te begroten. De boringsscenario's veronderstellen bovendien dat er een boorstelling tot in de tuin geraakt; dat is nog niet nagekeken.</p>
+  </section>
+
+  <script>
+  (function () {
+    var C = {
+      fase0:  [3100, 9300],
+      distri: [3800, 8100],
+      bron:   { buiten: [6000, 10000], kelder: [12000, 20000], boring: [16000, 26000] },
+      kinder: { geen: [0, 0], roosters: [300, 800], units: [2000, 3000] },
+      bad:    { ir: [150, 400], water: [1000, 1800] },
+      ir:     { ja: [150, 400], nee: [0, 0] },
+      fase3:  { later: [0, 0], elek: [500, 1200], r290: [8000, 14000] }
+    };
+    var SWW = [2500, 4500];
+
+    var CONS = {
+      buiten: {
+        geluid: 'Eén kleine unit in de tuin. Klein genoeg om akoestisch te behandelen, maar niet onhoorbaar.',
+        werk: 'Geen bouwwerk. Alleen een sokkel en leidingdoorvoeren.',
+        koelen: 'Actief koelen — normaal stroomverbruik, grotendeels van je eigen zon.'
+      },
+      kelder: {
+        geluid: 'Niets in de tuin, maar wél kanaalgeluid en twee grote roosters aan de voorgevel.',
+        werk: 'Twee openingen van een halve meter in de voorgevel. Koude uitblaas op de stoep.',
+        koelen: 'Actief koelen — normaal stroomverbruik.'
+      },
+      boring: {
+        geluid: 'Niets hoorbaars. Geen unit buiten, geen roosters, geen ventilator.',
+        werk: 'Een boorstelling moet tot in de tuin geraken, en de tuin gaat overhoop. Eenmalig.',
+        koelen: 'Passieve koeling — alleen een pompje draait. Vrijwel gratis, en het laadt de bodem op voor de winter.'
+      }
+    };
+    var KINDER = {
+      geen: 'Blijven warm. Alleen zonwering en nachtventilatie helpen daar.',
+      roosters: 'Gedeeltelijk koeler. Laat wel geluid en licht tussen de kamers door.',
+      units: 'Volwaardig gekoeld, met dezelfde geluidseis als op zolder.'
+    };
+
+    var f = new Intl.NumberFormat('nl-BE');
+    function eur(n) { return '€' + f.format(Math.round(n / 100) * 100); }
+
+    function state() {
+      var s = {};
+      ['bron', 'kinder', 'bad', 'ir', 'fase3'].forEach(function (k) {
+        var el = document.querySelector('input[name="' + k + '"]:checked');
+        s[k] = el ? el.value : null;
+      });
+      s.premie = Math.max(0, parseFloat(document.getElementById('premie').value) || 0);
+      return s;
+    }
+
+    function rows(s) {
+      var boring = s.bron === 'boring';
+      return [
+        { name: 'Fase 0 · minder warmte nodig', v: C.fase0 },
+        { name: boring ? 'Fase 1 · warm water (vervalt)' : 'Fase 1 · warmtepompboiler', v: boring ? [0, 0] : SWW },
+        { name: 'Fase 2 · leidingen en units binnen', v: C.distri },
+        { name: 'Fase 2 · de bron', v: C.bron[s.bron] },
+        { name: 'Kinderkamers', v: C.kinder[s.kinder] },
+        { name: 'Badkamer', v: C.bad[s.bad] },
+        { name: 'Infraroodpaneel zetel', v: C.ir[s.ir] },
+        { name: boring ? 'Fase 3 · vervalt, de ketel gaat er meteen uit' : 'Fase 3 · de ketel eruit', v: boring ? [0, 0] : C.fase3[s.fase3] }
+      ];
+    }
+
+    function totals(s) {
+      return rows(s).reduce(function (a, r) { return [a[0] + r.v[0], a[1] + r.v[1]]; }, [0, 0]);
+    }
+
+    var BASE = { bron: 'buiten', kinder: 'roosters', bad: 'ir', ir: 'ja', fase3: 'later', premie: 0 };
+
+    function render() {
+      var s = state();
+      var rs = rows(s);
+      var t = totals(s);
+      var lo = Math.max(0, t[0] - s.premie), hi = Math.max(0, t[1] - s.premie);
+
+      document.getElementById('total').textContent = eur(lo) + ' – ' + eur(hi);
+
+      var b = totals(BASE);
+      var dLo = lo - b[0], dHi = hi - b[1];
+      var mid = (dLo + dHi) / 2;
+      var dEl = document.getElementById('delta');
+      if (Math.abs(mid) < 250) {
+        dEl.innerHTML = 'Dit is het basisscenario.';
+      } else {
+        var cls = mid > 0 ? '' : ' class="down"';
+        var word = mid > 0 ? 'duurder' : 'goedkoper';
+        dEl.innerHTML = 'Tegenover het basisscenario: <b' + cls + '>' +
+          eur(Math.abs(dLo)) + ' tot ' + eur(Math.abs(dHi)) + ' ' + word + '</b>.';
+      }
+
+      var max = rs.reduce(function (m, r) { return Math.max(m, r.v[1]); }, 1);
+      document.getElementById('bars').innerHTML = rs.map(function (r) {
+        var nil = r.v[1] === 0;
+        return '<div class="bar-row' + (nil ? ' nil' : '') + '">' +
+          '<span class="bar-name">' + r.name + '</span>' +
+          '<span class="bar-val">' + (nil ? '—' : eur(r.v[0]) + ' – ' + eur(r.v[1])) + '</span>' +
+          '<span class="bar-track"><span class="bar-fill" style="width:' +
+            (r.v[1] / max * 100).toFixed(1) + '%"></span></span>' +
+          '</div>';
+      }).join('');
+
+      var gasvrij;
+      if (s.bron === 'boring') gasvrij = 'In één keer volledig. De bodemwarmtepomp doet verwarming, koeling én warm water.';
+      else if (s.fase3 === 'later') gasvrij = 'Grotendeels na fase 2. De ketel blijft staan voor de koudste weken.';
+      else gasvrij = 'Volledig, na fase 3.';
+
+      var c = CONS[s.bron];
+      document.getElementById('cons').innerHTML = [
+        ['Geluid', c.geluid],
+        ['Bouwwerk', c.werk],
+        ['Kosten koelen', c.koelen],
+        ['Van het gas af', gasvrij],
+        ['Kinderkamers', KINDER[s.kinder]]
+      ].map(function (r) {
+        return '<div class="cons-row"><span class="cons-k">' + r[0] +
+          '</span><span class="cons-v">' + r[1] + '</span></div>';
+      }).join('');
+
+      var w = '';
+      if (s.bron === 'boring') {
+        w = '<strong>Let op de volgorde.</strong> Een bodemwarmtepomp maakt zelf je warm water, dus de warmtepompboiler uit fase 1 vervalt. ' +
+            'Installeer je die nu tóch en boor je later, dan geef je dat geld een tweede keer uit. Overweeg je de boring serieus, ' +
+            'dan is fase 1 uitstellen de veiligste keuze.';
+      } else if (s.bron === 'kelder') {
+        w = '<strong>Dit is het duurste geluidsargument.</strong> Naar achteren kan niet — daar ligt tien meter niet-onderkelderde vloer. ' +
+            'Blijven over: twee roosters van een halve meter in de voorgevel, met kortsluitrisico en ijsvorming op de stoep bij vorst.';
+      }
+      document.getElementById('warn').innerHTML = w;
+
+      var dis = s.bron === 'boring';
+      document.querySelectorAll('input[name="fase3"]').forEach(function (el) { el.disabled = dis; });
+      document.getElementById('fs-fase3').style.opacity = dis ? '.45' : '1';
+    }
+
+    document.getElementById('ctrl').addEventListener('input', render);
+    render();
+  })();
+  </script>
 
   <section>
     <span class="eyebrow">De keuze</span>
@@ -684,7 +966,19 @@
           <div><dt>Nadeel</dt><dd>Twee grote roosters in de voorgevel, koude lucht op de stoep, fors duurder, en het geluid verdwijnt niet — het komt uit de kanalen in plaats van uit een kast.</dd></div>
         </dl>
       </div>
+
+      <div class="option">
+        <span class="badge muted">Als het budget het ooit toelaat</span>
+        <h3>Een boring in de tuin</h3>
+        <p>Technisch de beste oplossing die we hebben, en ze valt alleen af op geld. Geen buitenunit, geen gevelopeningen, geen ventilator — en koelen gebeurt passief, waarbij je de bodem meteen oplaadt voor de winter. De tuin is groot genoeg; of er een boorstelling tot achteraan geraakt, moeten we nog nameten.</p>
+        <dl>
+          <div><dt>Voordeel</dt><dd>Volledig stil, koelen is vrijwel gratis, en de ketel gaat er in één keer uit — fase 1 en fase 3 vervallen allebei.</dd></div>
+          <div><dt>Nadeel</dt><dd>De grootste investering ineens, en de tuin gaat eenmalig overhoop. Vergunningsplichtig.</dd></div>
+        </dl>
+      </div>
     </div>
+
+    <p class="calc-note" style="margin-top:22px">Reken de drie tegen elkaar af in de <a href="#verkenner">scenarioverkenner</a> hierboven — de boring is minder duur dan het lijkt zodra je meetelt wat er door wegvalt.</p>
   </section>
 
   <section>
